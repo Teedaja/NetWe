@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.0",
+  "metadata": {
+    "id": "remote-vlan-acl-01",
+    "version": "1.0.0",
+    "title": "Remote Lab: ตัดตอน Lateral Movement ด้วย ACL",
+    "category": "Remote Update Pack",
+    "difficulty": "Intermediate",
+    "estimatedMinutes": 15,
+    "tags": ["Lateral Movement", "ACL", "Remote Lab"]
+  },
+  "briefing": {
+    "scenario": "โจทย์ตัวอย่างที่โหลดจาก Remote Manifest เพื่อแสดงการอัปเดตโจทย์ในอนาคตโดยไม่ต้องแก้โค้ดโปรแกรม",
+    "objectives": [
+      "บล็อกไม่ให้ Workstation-A เชื่อมต่อไปยัง Finance-Server ได้"
+    ],
+    "hints": [
+      "เพิ่มกฎ ACL DENY บน Core-FW"
+    ]
+  },
+  "topology": {
+    "devices": [
+      {
+        "id": "ws-a",
+        "type": "pc",
+        "name": "Workstation-A",
+        "position": { "x": 160, "y": 210 },
+        "defaultGateway": "10.10.1.1",
+        "interfaces": [
+          { "id": "eth0", "name": "eth0", "mac": "02:55:00:00:00:10", "ip": "10.10.1.10", "subnetMask": "255.255.255.0", "vlan": 1, "mode": "access", "allowedVlans": [1], "isUp": true }
+        ],
+        "routingTable": [], "arpTable": {}, "macTable": [], "aclRules": [], "natRules": [], "connectionTable": [], "services": []
+      },
+      {
+        "id": "core-fw",
+        "type": "firewall",
+        "name": "Core-FW",
+        "position": { "x": 420, "y": 210 },
+        "interfaces": [
+          { "id": "eth0", "name": "eth0", "mac": "02:55:00:00:00:01", "ip": "10.10.1.1", "subnetMask": "255.255.255.0", "vlan": 1, "mode": "routed", "allowedVlans": [1], "isUp": true },
+          { "id": "eth1", "name": "eth1", "mac": "02:55:00:00:00:02", "ip": "10.20.1.1", "subnetMask": "255.255.255.0", "vlan": 1, "mode": "routed", "allowedVlans": [1], "isUp": true }
+        ],
+        "routingTable": [], "arpTable": {}, "macTable": [], "aclRules": [], "natRules": [], "connectionTable": [], "services": []
+      },
+      {
+        "id": "fin-srv",
+        "type": "server",
+        "name": "Finance-Server",
+        "position": { "x": 680, "y": 210 },
+        "defaultGateway": "10.20.1.1",
+        "interfaces": [
+          { "id": "eth0", "name": "eth0", "mac": "02:55:00:00:00:20", "ip": "10.20.1.20", "subnetMask": "255.255.255.0", "vlan": 1, "mode": "access", "allowedVlans": [1], "isUp": true }
+        ],
+        "routingTable": [], "arpTable": {}, "macTable": [], "aclRules": [], "natRules": [], "connectionTable": [], "services": ["https", "ssh"]
+      }
+    ],
+    "links": [
+      { "id": "rl-1", "sourceDeviceId": "ws-a", "sourceInterfaceId": "eth0", "targetDeviceId": "core-fw", "targetInterfaceId": "eth0", "type": "copper", "isUp": true },
+      { "id": "rl-2", "sourceDeviceId": "core-fw", "sourceInterfaceId": "eth1", "targetDeviceId": "fin-srv", "targetInterfaceId": "eth0", "type": "fiber", "isUp": true }
+    ]
+  },
+  "constraints": {
+    "lockedDeviceIds": [],
+    "lockedLinkIds": [],
+    "allowAddDevices": true,
+    "editableFields": ["*"]
+  },
+  "grading": {
+    "rules": [
+      {
+        "id": "r-1",
+        "description": "บล็อก Workstation-A ไม่ให้เข้าถึง Finance-Server",
+        "type": "connectivity",
+        "from": "ws-a",
+        "to": "fin-srv",
+        "protocol": "tcp",
+        "port": 443,
+        "expected": "blocked"
+      }
+    ]
+  }
+}

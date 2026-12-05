@@ -1,0 +1,14 @@
+{
+  "updatedAt": "2026-12-05T12:00:00Z",
+  "labs": [
+    {
+      "id": "remote-vlan-acl-01",
+      "title": "Remote Lab: ตัดตอน Lateral Movement ด้วย ACL",
+      "category": "Remote Update Pack",
+      "difficulty": "Intermediate",
+      "version": "1.0.0",
+      "url": "./labs/sample-remote-lab.netlab.json",
+      "tags": ["Lateral Movement", "ACL", "Remote Lab"]
+    }
+  ]
+}

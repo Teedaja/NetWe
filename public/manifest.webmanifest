@@ -1,0 +1,10 @@
+{
+  "name": "NetSec Lab — Network & Security Simulator",
+  "short_name": "NetSec Lab",
+  "description": "Interactive Network & Security Engineering Teaching Simulator for Web & iPad",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#090d16",
+  "orientation": "any"
+}
